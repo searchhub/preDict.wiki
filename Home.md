@@ -10,10 +10,37 @@ Adding the same word several times can be used, to increase it's weight in relat
 
 - To retrieve words in a fuzzy manner, use the method "findSimilarWords(String)". It will return a list of strings with "relevant" strings based on the used Settings and Customization.
 
-To influence the behaviour of PreDict, either use [PreDictSettings](https://github.com/searchhub/preDict/blob/master/pre-dict-library/src/main/java/de/cxp/predict/api/PreDictSettings.java) or a [PreDictCustomizing](https://github.com/searchhub/preDict/blob/master/pre-dict-library/src/main/java/de/cxp/predict/customizing/PreDictCustomizing.java) implementation for advanced usage.
+## Example
 
+```
+// init predict
+PreDictSettings a = new PreDictSettings();
+a.setEditDistanceMax(2);
+a.setAccuracyLevel(PreDict.AccuracyLevel.maximum);
+a.setTopK(10);
+    
+CommunityCustomization ce = new CommunityCustomization(a);
+PreDict dictIndex = new PreDict(ce);
+
+// index the data you want to search:
+for(String word : new String[]{"ingest", "words", "from", "some", "file", "or", "word", "database"}) {
+    dictIndex.indexWord(word);
+}
+
+// then you can search on it:
+String queryWord = "wort";
+List<String> foundWords = dictIndex.findSimilarWords(queryWord);
+System.out.println("found words: "+foundWords);
+
+// the index can also be extended afterwards
+dictIndex.indexWord("more");
+List<String> foundWords = dictIndex.findSimilarWords("mores");
+System.out.println("found words: "+foundWords);
+```
 
 # Customizing PreDict
+
+To influence the behaviour of PreDict, either use [PreDictSettings](https://github.com/searchhub/preDict/blob/master/pre-dict-library/src/main/java/de/cxp/predict/api/PreDictSettings.java) or a [PreDictCustomizing](https://github.com/searchhub/preDict/blob/master/pre-dict-library/src/main/java/de/cxp/predict/customizing/PreDictCustomizing.java) implementation for advanced usage.
 
 ## Configuration with PreDictSettings
 
